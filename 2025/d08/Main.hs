@@ -1,8 +1,6 @@
 module Main (main) where
 
 import Data.List.Extra (sort, split)
--- TODO V.length -et lehet mashogy is importalni?
-
 import Data.Map (Map)
 import Data.Map qualified as M
 import Data.Vector (Vector, (!))
@@ -10,12 +8,12 @@ import Data.Vector qualified as V
 import GHC.Float (int2Double)
 
 fname :: String
-p1N :: Int -- TODO ez furcsan van a feladatban megfogalmazva, -1 kene legyen ugye?
-
+p1N :: Int
 -- fname = "d08/example.txt"
 -- p1N = 10
 
 fname = "d08/input.txt"
+
 p1N = 1000
 
 type Point = (Int, Int, Int)
@@ -53,6 +51,7 @@ componentId rootMap pid = case M.lookup pid rootMap of
 -- TODO same type but diferent menaing (componentid -> size)
 type ComponentSizes = Map Int Int
 
+-- TODO ne irjuk be?
 add1 :: Maybe Int -> Maybe Int
 add1 (Just x) = Just (x + 1)
 add1 Nothing = Just 1
@@ -60,6 +59,7 @@ add1 Nothing = Just 1
 -- TODO igy kell acumulalni, 2x componentsizes?
 
 -- TODO oldSizes, newSizes jo nev?
+-- TODO atrni ezt foldl-re
 componentSizes' :: [Int] -> State -> ComponentSizes -> ComponentSizes
 componentSizes' [] _ sizes = sizes
 componentSizes' (pid : pids) state oldSizes = componentSizes' pids state newSizes
@@ -77,10 +77,10 @@ connect (pair@(p1Idx, p2Idx) : ds) state = ret
     component1 = componentId state p1Idx
     component2 = componentId state p2Idx
     ret =
-        -- trace (show (p2Idx, p1Idx)) $
-        if component1 == component2
-          then connect ds state
-          else (newState, pair) : connect ds newState
+      -- trace (show (p2Idx, p1Idx)) $
+      if component1 == component2
+        then connect ds state
+        else (newState, pair) : connect ds newState
       where
         small = min component1 component2
         big = max component1 component2
@@ -95,8 +95,13 @@ main = do
   let n = length pVec
   let n1 = n - 1
   print pVec
-  -- TODO Ez tul hosszu sor, hogy lehet tordelni?
-  let dists = [(dist (pVec ! q) (pVec ! w), (q, w)) | q <- [0 .. n1], w <- [q + 1 .. n1]] :: DistList
+  -- Ez tul hosszu sor, hogy lehet tordelni? -- beljebb kell tolni
+  let dists =
+        [ (dist (pVec ! q) (pVec ! w), (q, w))
+          | q <- [0 .. n1],
+            w <- [q + 1 .. n1]
+        ] ::
+          DistList
   -- print dists
   let sortedDists = sort dists
   -- print $ map snd $ sortedDists
@@ -125,8 +130,8 @@ main = do
   let (p1Idx, p2Idx) = snd $ last results2
   print $ pVec ! p1Idx
   print $ pVec ! p2Idx
-  let (x1,_,_) = pVec ! p1Idx
-  let (x2,_,_) = pVec ! p2Idx
+  let (x1, _, _) = pVec ! p1Idx
+  let (x2, _, _) = pVec ! p2Idx
 
   -- let final = head lastTwo
   -- let prev = head (tail lastTwo)

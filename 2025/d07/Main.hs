@@ -1,9 +1,9 @@
 module Main (main) where
 import Data.Vector (Vector, (!), (!?))
-import qualified Data.Vector as V -- TODO V.length -et lehet mashogy is importalni?
+import qualified Data.Vector as V
 
 fname :: String
-fname = "d07/input.txt"
+fname = "d07/example.txt"
 
 type CI = (Char, Int)
 
@@ -20,16 +20,10 @@ toPrintAll :: [Vec] -> String
 toPrintAll vv = unlines $ map toPrint vv
 
 indexDefault :: Vec -> Int -> CI
-indexDefault bs i = case maybeVal of 
+indexDefault bs i = case bs !? i of 
     Just c -> c
     _ -> ('.', 0)
-  where
-    maybeVal = bs !? i
 
-
--- TODO kiszamoltam az uj terkepet, megneztem az aljat, 9 volt de rajottem 
--- hogy az kelett volna hogy hany split volt
--- mas nyelvben olyan konnyu lenne egy kis side data-t kipakolni, itt hogy csinaljam?
 
 propagate :: Vec -> Vec -> Vec
 propagate upLine oldState = newState
@@ -56,12 +50,12 @@ propagate upLine oldState = newState
         
     newState = V.fromList newStateS
 
--- TODO this is like foldl or foldl' but keeps list, probably exists
 flowDown :: Vec -> [Vec] -> [Vec]
-flowDown upLine (oldState:oldStates) = nextLine : flowDown nextLine oldStates
-  where
-    nextLine = propagate upLine oldState
-flowDown _ [] = []
+flowDown = scanl propagate
+-- flowDown upLine (oldState:oldStates) = nextLine : flowDown nextLine oldStates
+--   where
+--     nextLine = propagate upLine oldState
+-- flowDown _ [] = []
 
 splitCount :: (Vec, Vec) -> Int
 splitCount (up, down) = sum [1 | i <- [0.. (V.length up) - 1] , isSplit i]

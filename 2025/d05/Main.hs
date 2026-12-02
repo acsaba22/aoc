@@ -18,7 +18,7 @@ solveP1 :: [Int] -> [Interval] -> Int
 solveP1 ids intervals = ret
   where
     fresh :: Int -> Bool
-    fresh x = any (inInterval x) intervals --- TODO id foglalt, tul sok foglalt
+    fresh x = any (inInterval x) intervals -- id foglalt, tul sok foglalt
     ret = length $ filter fresh ids
 
 boundOpen :: Char
