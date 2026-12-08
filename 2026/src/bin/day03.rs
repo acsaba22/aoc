@@ -74,7 +74,7 @@ fn main() {
     let mut part2: i64 = 0;
     for (y0, x0) in (0..nyi).cartesian_product(0..nxi) {
         let p0 = Pos { y: y0, x: x0 };
-        if vp(&p0) == b'.' {
+        if vp(p0) == b'.' {
             continue;
         }
         for (y1, x1) in (y0..nyi).cartesian_product(x0 + 1..nxi) {
@@ -82,7 +82,7 @@ fn main() {
             let pd = p1.sub(p0);
             let p2 = p0.add(pd.rotate());
             let p3 = p2.add(pd);
-            if vp(&p1) == b'.' || vp(&p2) == b'.' || vp(&p3) == b'.' {
+            if vp(p1) == b'.' || vp(p2) == b'.' || vp(p3) == b'.' {
                 continue;
             }
             part2 += 1;
